@@ -1,0 +1,41 @@
+module ClassInterface
+  VERSION: String
+  BOOLEAN: Array[Class]
+  ANY: nil
+  ROOT_ANCESTORS: Array[Module]
+
+  type interface_ref = Module | String | Symbol
+
+  class Error < StandardError
+  end
+
+  class ImplementationConstantTypeError < Error
+  end
+
+  class ImplementationIncompleteError < Error
+  end
+
+  class ImplementationParameterCountError < Error
+  end
+
+  class InterfaceConstantDefinitionError < Error
+  end
+
+  class InterfaceNotDefinedError < Error
+  end
+
+  def self.validate!: (Module implementation, interface_ref interface, *interface_ref more_interfaces, ?strict: bool) -> Array[Module]
+  def self.valid?: (Module implementation, interface_ref interface, *interface_ref more_interfaces, ?strict: bool) -> bool
+  def self.implements?: (untyped target, interface_ref interface_constant) -> bool
+end
+
+class Object
+  def implements?: (ClassInterface::interface_ref interface_constant) -> bool
+end
+
+class Module
+  def implements: (ClassInterface::interface_ref interface_constant, ?strict: bool) -> Module
+                | (ClassInterface::interface_ref first, ClassInterface::interface_ref second, *ClassInterface::interface_ref rest, ?strict: bool) -> (Module | Array[Module])
+  def implemented_interfaces: (?boolish include_super) -> Array[Module]
+  def implements?: (ClassInterface::interface_ref interface_constant) -> bool
+end

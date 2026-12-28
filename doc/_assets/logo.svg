@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <filter id="shD" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.22"/>
+    </filter>
+    <linearGradient id="hexD" x1="80" y1="60" x2="432" y2="452" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="rubyD" x1="208" y1="120" x2="304" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="48%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp geometric hexagon shield -->
+  <g filter="url(#shD)">
+    <polygon points="256,38 446,148 446,364 256,474 66,364 66,148"
+             fill="url(#hexD)" stroke="#818CF8" stroke-width="10" stroke-linejoin="round"/>
+    <!-- Subtle inner hexagon frame -->
+    <polygon points="256,68 420,163 420,349 256,444 92,349 92,163"
+             fill="none" stroke="#C7D2FE" stroke-width="3" opacity="0.35" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stylized Interface "I" pillar crafted from ruby facets -->
+  <g>
+    <!-- Top serif bar -->
+    <rect x="176" y="132" width="160" height="40" rx="14" fill="url(#rubyD)"/>
+    <path d="M190 132 H322 A14 14 0 0 1 336 146 V148 H176 V146 A14 14 0 0 1 190 132 Z" fill="#FECDD3" opacity="0.32"/>
+    <!-- Vertical stem -->
+    <rect x="228" y="168" width="56" height="176" fill="url(#rubyD)"/>
+    <polygon points="228,168 256,168 256,344 228,344" fill="#FDA4AF" opacity="0.24"/>
+    <!-- Bottom serif bar -->
+    <rect x="176" y="340" width="160" height="40" rx="14" fill="url(#rubyD)"/>
+    <path d="M176 364 H336 V366 A14 14 0 0 1 322 380 H190 A14 14 0 0 1 176 366 Z" fill="#881337" opacity="0.32"/>
+
+    <!-- Center diamond glint on the I stem -->
+    <polygon points="256,220 288,256 256,292 224,256" fill="#FFFFFF"/>
+    <polygon points="256,232 277,256 256,280 235,256" fill="#E11D48"/>
+  </g>
+
+  <!-- Side crisp silver code chevron accents -->
+  <polyline points="146,216 116,256 146,296" fill="none" stroke="#38BDF8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="366,216 396,256 366,296" fill="none" stroke="#38BDF8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

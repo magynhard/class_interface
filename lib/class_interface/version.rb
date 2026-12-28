@@ -1,3 +1,10 @@
+# frozen_string_literal: true
+
 module ClassInterface
-  VERSION = '1.0.1'.freeze
+  # Current gem version.
+  #
+  # @example
+  #   ClassInterface::VERSION
+  #   # => "2.0.0"
+  VERSION = '2.0.0'.freeze
 end
