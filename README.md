@@ -69,7 +69,7 @@ module IService
   EXTRA   = nil
 
   def self.build(config); end
-  def call(input, dry_run: false, &block); end
+  def execute(input, dry_run: false, &block); end
 end
 
 class SyncService
@@ -89,7 +89,7 @@ class SyncService
     new(config)
   end
 
-  def call(input, dry_run: false, &block)
+  def execute(input, dry_run: false, &block)
     block&.call(input) unless dry_run
   end
 
@@ -140,7 +140,7 @@ Method signatures are inspected via `UnboundMethod#parameters` / `Method#paramet
 * `private` and `protected` methods do **not** satisfy public interface methods.
 * Positional parameter kinds (`req`, `opt`, `*rest`) must match in order (parameter names may differ).
 * Required keywords (`a:`), optional keywords (`b: 1`), `**kwargs`, `**nil`, and `&block` must match (keyword order is ignored).
-* Forwarding signatures (`def call(...)`) are supported.
+* Forwarding signatures (`def execute(...)`) are supported.
 * All method signature and constant type mismatches are **aggregated** and reported together rather than failing on the first error.
 
 #### Flexible signatures (`strict: false`)
